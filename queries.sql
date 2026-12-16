@@ -15,6 +15,7 @@ FROM film
 WHERE length > (SELECT AVG(length) FROM film);
 
 -- Задание 3: месяц с максимальной суммой платежей + аренды за него (v2: одна таблица payment, по комментарию эксперта)
+```sql
 SELECT DATE_FORMAT(payment_date, '%Y-%m') AS month,
        SUM(amount) AS total_payments,
        COUNT(rental_id) AS rentals_cnt
@@ -22,7 +23,7 @@ FROM payment
 GROUP BY month
 ORDER BY total_payments DESC
 LIMIT 1;
-
+```
 -- Задание 4*: продажи по продавцам + премия
 SELECT s.first_name, s.last_name,
        COUNT(p.payment_id) AS sales_count,

@@ -12,7 +12,7 @@ JOIN staff s    ON s.staff_id = st.manager_staff_id
 JOIN address a  ON a.address_id = st.address_id
 JOIN city ci    ON ci.city_id = a.city_id
 JOIN customer c ON c.store_id = st.store_id
-GROUP BY st.store_id, s.last_name, s.first_name, ci.city
+GROUP BY s.staff_id, ci.city_id
 HAVING COUNT(c.customer_id) > 300;
 ```
 Условие «более 300» стоит в HAVING, т.к. применяется к агрегату после группировки (WHERE фильтрует строки до группировки). Результат: магазин в Lethbridge, менеджер Mike Hillyer, 326 покупателей (326+273=599 — все покупатели базы).

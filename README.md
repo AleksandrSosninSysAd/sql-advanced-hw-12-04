@@ -29,21 +29,15 @@ WHERE length > (SELECT AVG(length) FROM film);
 
 ## Задание 3
 ```sql
-WITH monthly_payments AS (
-    SELECT DATE_FORMAT(payment_date, '%Y-%m') AS m, SUM(amount) AS total
-    FROM payment GROUP BY m
-),
-monthly_rentals AS (
-    SELECT DATE_FORMAT(rental_date, '%Y-%m') AS m, COUNT(*) AS rentals_cnt
-    FROM rental GROUP BY m
-)
-SELECT mp.m AS month, mp.total AS total_payments, mr.rentals_cnt
-FROM monthly_payments mp
-JOIN monthly_rentals mr ON mr.m = mp.m
-ORDER BY mp.total DESC
+SELECT DATE_FORMAT(payment_date, '%Y-%m') AS month,
+       SUM(amount) AS total_payments,
+       COUNT(rental_id) AS rentals_cnt
+FROM payment
+GROUP BY month
+ORDER BY total_payments DESC
 LIMIT 1;
 ```
-Достаточно таблицы payment: каждый платёж привязан к аренде через rental_id, поэтому количество аренд за месяц — это COUNT(rental_id) в той же группировке, один проход без CTE и JOIN (v2 — по комментарию эксперта). Максимум суммы берём через ORDER BY ... DESC LIMIT 1 (MAX(SUM(...)) не позволил бы вывести доп. колонки). Результат: 2005-07, 28368.91, аренд за месяц 6709 — совпадает с расчётом прежнего CTE-варианта, перекрёстная проверка пройдена.
+Достаточно таблицы payment: каждый платёж привязан к аренде через rental_id, поэтому количество аренд за месяц — это COUNT(rental_id) в той же группировке, один проход без CTE и JOIN (v2 — по комментарию эксперта). Максимум суммы берём через ORDER BY ... DESC LIMIT 1. Результат: 2005-07, 28368.91, аренд за месяц 6709.
 ![Задания 3-4](2.png)
 
 ## Задание 4*
